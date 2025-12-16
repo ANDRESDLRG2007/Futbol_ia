@@ -16,7 +16,7 @@
         <div class="controls">
             <div class="form-group">
                 <label>🏆 Liga</label>
-                <select id="leagueSelect">
+                <select class="input" id="leagueSelect">
                     <option value="">Selecciona una liga...</option>
                     <option value="laliga">🇪🇸 La Liga (España)</option>
                     <option value="premier">🇬🇧 Premier League (Inglaterra)</option>
@@ -26,21 +26,21 @@
 
             <div class="form-group">
                 <label>🔍 Buscar Equipo Local</label>
-                <input type="text" id="homeTeamSearch" placeholder="Escribe para filtrar equipos...">
-                <select id="homeTeamSelect">
+                <input class="input" type="text" id="homeTeamSearch" placeholder="Escribe para filtrar equipos...">
+                <select class="input" id="homeTeamSelect">
                     <option value="">Primero selecciona una liga</option>
                 </select>
             </div>
 
             <div class="form-group">
                 <label>🔍 Buscar Equipo Visitante</label>
-                <input type="text" id="awayTeamSearch" placeholder="Escribe para filtrar equipos...">
-                <select id="awayTeamSelect">
+                <input class="input" type="text" id="awayTeamSearch" placeholder="Escribe para filtrar equipos...">
+                <select class="input" id="awayTeamSelect">
                     <option value="">Primero selecciona una liga</option>
                 </select>
             </div>
 
-            <button class="btn" id="analyzeBtn" onclick="analyzeMatch()">🔍 Analizar Partido</button>
+            <button class="btn btn-primary" id="analyzeBtn" onclick="analyzeMatch()">🔍 Analizar Partido</button>
         </div>
 
         <div id="loadingDiv" class="loading" style="display: none;">

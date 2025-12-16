@@ -116,5 +116,238 @@ th,td{padding:.75rem;text-align:left;border-bottom:1px dashed rgba(255,255,255,0
 /* Contraste/alternativas para modo claro (si quieres añadir) */
 /* :root.light { --bg: #f8fafc; --surface:#ffffff; --text:#05141d; --muted:#5b6b78 } */
 
+/* ---------- Componentes UI: banners, toasts, loading, mejoras ---------- */
+
+:root{
+	--warning: #ffc107;
+	--warning-text: #462f00;
+	--toast-bg: rgba(3,10,20,0.9);
+}
+
+/* Banner de advertencia visible (uso para fallbacks) */
+.banner-warning{
+	display:block;
+	width:100%;
+	padding:12px 16px;
+	background: linear-gradient(90deg, rgba(255,193,7,0.06), rgba(255,193,7,0.02));
+	color:var(--warning-text);
+	border-left:4px solid var(--warning);
+	border-radius:8px;
+	font-weight:600;
+	margin-top:12px;
+}
+
+/* Toasts (bottom-right) */
+.toast{
+	position:fixed;
+	right:20px;
+	bottom:20px;
+	background:var(--toast-bg);
+	color:var(--text);
+	padding:12px 16px;
+	border-radius:10px;
+	box-shadow:0 8px 24px rgba(2,6,12,0.6);
+	z-index:9999;
+	min-width:260px;
+	display:flex;align-items:center;gap:12px;
+	animation:toast-in .25s ease both
+}
+
+@keyframes toast-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Loading overlay + spinner */
+.loading-overlay{
+	position:fixed;top:0;left:0;width:100%;height:100%;
+	display:flex;align-items:center;justify-content:center;
+	background:rgba(2,6,12,0.6);z-index:9998;
+}
+.spinner{
+	width:48px;height:48px;border-radius:50%;border:5px solid rgba(255,255,255,0.08);border-top-color:var(--primary);animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Error / notice */
+.error-box{
+	background: linear-gradient(180deg, rgba(255,123,123,0.06), rgba(255,123,123,0.03));
+	border-left: 4px solid var(--danger);
+	padding:12px;border-radius:8px;color:var(--text);margin-top:12px;
+}
+
+/* Stat rows y tarjetas */
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.03)}
+.stat-label{color:var(--muted);font-weight:600}
+.stat-value{font-weight:700;color:var(--text)}
+
+/* Match header y equipo */
+.match-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.match-header .team{display:flex;flex-direction:column;align-items:flex-start}
+.team-name{font-size:1.15rem;font-weight:800}
+.vs{font-size:1.1rem;color:var(--muted);font-weight:700}
+
+/* Recommendation box */
+.recommendation{padding:16px;border-radius:10px;margin-top:12px;background:linear-gradient(135deg, rgba(58,176,255,0.06), rgba(186,54,168,0.03));}
+.recommendation-title{font-weight:800;font-size:1.05rem;margin-bottom:8px}
+
+/* Confidence bar */
+.confidence-bar{width:100%;height:12px;background:rgba(255,255,255,0.04);border-radius:8px;overflow:hidden}
+.confidence-fill{height:100%;background:linear-gradient(90deg,#38ef7d,#00c853);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem}
+
+/* Form indicators (W/D/L) */
+.form-indicator{display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;border-radius:6px;font-weight:700;margin-right:6px}
+.form-indicator.win{background:#2ecc71;color:#022}
+.form-indicator.draw{background:#f1c40f;color:#2b2b17}
+.form-indicator.loss{background:#ff6b6b;color:#2b0b0b}
+
+/* Recommendation badges */
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:700}
+.badge-primary{background:linear-gradient(90deg,var(--primary),#1ec7ff);color:#022}
+.badge-warning{background:var(--warning);color:var(--warning-text)}
+
+/* Responsive tweak for match header */
+@media (max-width:720px){
+	.match-header{flex-direction:column;align-items:flex-start;gap:8px}
+}
+
+/* Utility */
+.hidden{display:none !important}
+
+/* Mejoras visuales adicionales: transición global, selects personalizados, botones y scrollbars */
+/* Transiciones y ajuste global */
+*{transition:color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .18s ease, transform .12s ease}
+
+/* Cabeceras y subtítulos */
+h1{
+  font-weight:800;
+  font-size:clamp(1.6rem,3.2vw,2.8rem);
+  background:linear-gradient(90deg,var(--text), rgba(255,255,255,0.9));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  margin-bottom:.6rem;
+  letter-spacing:-0.4px;
+}
+
+.site-subtitle{display:block;color:var(--muted);margin-top:.2rem;font-weight:500}
+
+/* Tarjetas y contenedores */
+.card{padding:1.4rem;border:1px solid rgba(255,255,255,0.03);backdrop-filter:blur(6px)}
+
+/* Formularios: selects modernizados */
+select{
+  -webkit-appearance:none;
+  -moz-appearance:none;
+  appearance:none;
+  background-color:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.04);
+  padding:.75rem 1rem;
+  padding-right:2.8rem; /* espacio para la flecha */
+  border-radius:10px;
+  color:var(--text);
+  min-height:44px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239aa4b2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+  background-repeat:no-repeat;
+  background-position: right 12px center;
+  background-size:16px 16px;
+  cursor:pointer;
+  z-index:1000;
+}
+select:focus{outline:none;box-shadow:0 6px 20px rgba(58,176,255,0.12);border-color:rgba(58,176,255,0.45)}
+option{background:var(--surface);color:var(--text)}
+
+/* Soporte para selects muy anchos (plugins) */
+.select-wrapper{position:relative}
+.select-wrapper::after{content:'';position:absolute;right:14px;top:50%;transform:translateY(-50%);width:24px;height:24px;pointer-events:none}
+
+/* Inputs y placeholders */
+.input::placeholder{color:rgba(255,255,255,0.35)}
+
+/* Botones */
+.btn{border-radius:12px;padding:.7rem 1.1rem;box-shadow:0 8px 20px rgba(2,8,20,0.6)}
+.btn-primary{letter-spacing:.3px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(58,176,255,0.18)}
+.btn-ghost{border:1px solid rgba(255,255,255,0.06)}
+.btn:active{transform:translateY(1px)}
+
+/* Navegación */
+.nav a{padding:.55rem .75rem;border-radius:9px}
+.nav a:hover{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));color:var(--text)}
+.nav a.active{background:linear-gradient(90deg,var(--primary),#1ec7ff);color:#001b23}
+
+/* Tablas mejoradas */
+th{color:var(--muted);font-weight:700}
+td{color:var(--text)}
+table{border-radius:8px;overflow:hidden}
+
+/* Scrollbars (WebKit) */
+*::-webkit-scrollbar{height:10px;width:10px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03));border-radius:999px}
+
+/* Pequeñas utilidades para formulario */
+.form-row{margin-bottom:12px}
+.field-help{font-size:.85rem;color:var(--muted);margin-top:6px}
+
+/* Recomposición para móviles */
+@media (max-width:720px){
+  .btn{width:100%}
+  .container{padding-left:1.2rem;padding-right:1.2rem}
+}
+
+/* Accesibilidad: focus-visible */
+:focus-visible{outline:3px solid rgba(58,176,255,0.14);outline-offset:2px}
+
+/* Componentes de alto contraste para fondos claros/llamativos */
+:root{
+  --text-dark: #04202f; /* para notificaciones claras */
+  --callout-warning-bg: #fff3cd;
+  --callout-warning-border: #ffc107;
+  --callout-success-bg: #d4edda;
+  --callout-success-border: #28a745;
+  --callout-light-bg: #f8f9fa;
+}
+
+.notice{padding:12px;margin-top:12px;border-radius:8px;font-weight:700}
+.notice.warning{background:var(--callout-warning-bg);border:1px solid var(--callout-warning-border);color:var(--text-dark)}
+
+.callout{padding:12px;border-radius:8px}
+.callout--warning{background:var(--callout-warning-bg);border:1px solid var(--callout-warning-border);color:var(--text-dark)}
+.callout--success{background:var(--callout-success-bg);border:1px solid var(--callout-success-border);color:var(--text-dark)}
+.callout--light{background:var(--callout-light-bg);border:1px solid rgba(0,0,0,0.06);color:var(--text-dark)}
+
+/* Recomendaciones con contraste controlado */
+.recommendation{padding:16px;border-radius:10px;margin-top:12px;background:linear-gradient(135deg, rgba(58,176,255,0.04), rgba(186,54,168,0.03));color:var(--text)}
+.recommendation--balanced{background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);color:#071023}
+.recommendation .recommendation-title{font-weight:800;font-size:1.05rem;margin-bottom:8px}
+.recommendation .confidence{font-weight:700}
+.confidence-number{font-size:1.5em;font-weight:700}
+
+/* Suggestions (apuestas) */
+.suggestion{margin-bottom:15px;padding:15px;border-radius:8px;border-left:4px solid #6c757d;background:#f8f9fa;color:var(--text-dark)}
+.suggestion--primary{background:linear-gradient(135deg,#e0f7fa 0%,#b2ebf2 100%);border-left-color:#00acc1;color:var(--text-dark)}
+.suggestion--light{background:#f8f9fa;color:var(--text-dark)}
+.suggestion .muted{color:#6c757d}
+.suggestion-confidence{font-size:1.3em;font-weight:700;color:#00acc1}
+
+/* Stat value coloring */
+.stat-value.positive{color:#38ef7d;font-weight:800}
+.stat-value.negative{color:#ff6b6b;font-weight:800}
+
+/* Titulos y subtitulos */
+.card-title{font-weight:800;margin-bottom:10px;color:var(--text)}
+.subtitle, .site-subtitle{color:var(--muted);font-weight:500;margin-top:-4px}
+
+/* Inputs y placeholders para mejor contraste */
+.input{background-color:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);padding:.75rem 1rem;padding-right:2.6rem;border-radius:10px;color:var(--text);min-height:44px}
+.input::placeholder{color:rgba(255,255,255,0.45)}
+
+/* Asegurar que elementos con fondo claro usan texto oscuro */
+.card [style*="#fff"], .card [style*="#f8f9fa"], .card [style*="#fff3cd"]{color:var(--text-dark)}
+
+/* Pequeños ajustes móviles */
+@media (max-width:720px){
+  .recommendation .confidence-number{font-size:1.2em}
+}
+
+/* Fin de mejoras */
+
 /* Fin de estilos */
 

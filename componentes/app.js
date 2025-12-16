@@ -269,12 +269,12 @@ function displayResults() {
             <div class="match-header">
                 <div class="team">
                     <div class="team-name">${homeTeamData.name}</div>
-                    <div style="color: #666; margin-top: 5px;">Local - Posición: ${homeTeamData.stats.position || 'N/A'}</div>
+                    <div class="muted" style="margin-top:5px;">Local - Posición: ${homeTeamData.stats.position || 'N/A'}</div>
                 </div>
                 <div class="vs">VS</div>
                 <div class="team">
                     <div class="team-name">${awayTeamData.name}</div>
-                    <div style="color: #666; margin-top: 5px;">Visitante - Posición: ${awayTeamData.stats.position || 'N/A'}</div>
+                    <div class="muted" style="margin-top:5px;">Visitante - Posición: ${awayTeamData.stats.position || 'N/A'}</div>
                 </div>
             </div>
             
@@ -282,10 +282,10 @@ function displayResults() {
             ${(() => {
                 let notices = '';
                 if (homeTeamData._detailFallback || awayTeamData._detailFallback) {
-                    notices += `<div style="padding:12px; margin-top:12px; background:#fff3cd; border-radius:8px; border:1px solid #ffc107;">⚠️ Uno o más equipos usan datos fallback (detalles no disponibles).</div>`;
+                    notices += `<div class="notice warning">⚠️ Uno o más equipos usan datos fallback (detalles no disponibles).</div>`;
                 }
                 if (homeTeamData._standingsFallback) {
-                    notices += `<div style="padding:12px; margin-top:12px; background:#fff3cd; border-radius:8px; border:1px solid #ffc107;">⚠️ No se pudieron obtener standings para la temporada; se usarán valores por defecto.</div>`;
+                    notices += `<div class="notice warning">⚠️ No se pudieron obtener standings para la temporada; se usarán valores por defecto.</div>`;
                 }
                 return notices;
             })()}
@@ -404,20 +404,20 @@ function calculateAnalysis() {
     } else {
         winner = 'draw';
         recommendation = `
-            <div class="recommendation" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+            <div class="recommendation recommendation--balanced">
                 <div class="recommendation-title">⚖️ Partido Muy Equilibrado</div>
-                <div style="margin-top: 15px; display: flex; justify-content: space-around; font-size: 1.2em;">
+                <div class="recommendation-stats" style="margin-top: 15px; display: flex; justify-content: space-around; font-size: 1.2em;">
                     <div>
-                        <div style="font-size: 1.5em; font-weight: 700;">${homeConfidence}%</div>
+                        <div class="confidence-number">${homeConfidence}%</div>
                         <div>${homeTeamData.name}</div>
                     </div>
-                    <div style="font-size: 2em;">⚖️</div>
+                    <div class="balanced-icon" style="font-size: 2em;">⚖️</div>
                     <div>
-                        <div style="font-size: 1.5em; font-weight: 700;">${awayConfidence}%</div>
+                        <div class="confidence-number">${awayConfidence}%</div>
                         <div>${awayTeamData.name}</div>
                     </div>
                 </div>
-                <p style="margin-top: 15px; font-size: 1.1em;">
+                <p class="muted" style="margin-top: 15px; font-size: 1.1em;">
                     Considera empate, doble oportunidad o ambos equipos anotan
                 </p>
             </div>
@@ -475,7 +475,7 @@ function createStatsComparison(analysis) {
         </div>
         <div class="stat-row">
             <span class="stat-label">Diferencia de Goles</span>
-            <span class="stat-value" style="color: ${analysis.homeGD > analysis.awayGD ? '#38ef7d' : analysis.awayGD > analysis.homeGD ? '#ff6b6b' : '#333'}">
+            <span class="stat-value ${analysis.homeGD > analysis.awayGD ? 'positive' : analysis.awayGD > analysis.homeGD ? 'negative' : ''}">
                 ${analysis.homeGD > 0 ? '+' : ''}${analysis.homeGD} - ${analysis.awayGD > 0 ? '+' : ''}${analysis.awayGD}
             </span>
         </div>
@@ -496,7 +496,7 @@ function createHomeAwayStats(analysis) {
             <span class="stat-label">✈️ Victorias de ${awayTeamData.name} de visitante</span>
             <span class="stat-value">${analysis.away.awayWins} victorias</span>
         </div>
-        <div style="margin-top: 20px; padding: 15px; background: ${analysis.home.homeWins > analysis.away.awayWins ? '#d4edda' : '#fff3cd'}; border-radius: 8px;">
+        <div class="callout ${analysis.home.homeWins > analysis.away.awayWins ? 'callout--success' : 'callout--warning'}" style="margin-top:20px;">
             <strong>${analysis.home.homeWins > analysis.away.awayWins ? '✅' : '⚠️'} Análisis:</strong> 
             ${analysis.home.homeWins > analysis.away.awayWins 
                 ? `${homeTeamData.name} tiene mejor rendimiento en casa (${analysis.home.homeWins} victorias) que ${awayTeamData.name} de visitante (${analysis.away.awayWins} victorias)`
@@ -547,7 +547,7 @@ function createFormAnalysis() {
             <span class="stat-label">${awayTeamData.name}</span>
             <span>${awayFormHTML}</span>
         </div>
-        <div style="margin-top: 15px; padding: 12px; background: #f8f9fa; border-radius: 8px;">
+        <div class="callout callout--light" style="margin-top: 15px;">
             <div style="margin-bottom: 8px;"><strong>Leyenda:</strong> 
                 <span class="form-indicator win" style="width: 20px; height: 20px; line-height: 20px; font-size: 0.8em;">W</span> Victoria, 
                 <span class="form-indicator draw" style="width: 20px; height: 20px; line-height: 20px; font-size: 0.8em;">D</span> Empate, 
@@ -584,7 +584,7 @@ function createGoalsAnalysis(analysis) {
             <span class="stat-label">Promedio goles en contra ${awayTeamData.name}</span>
             <span class="stat-value">${awayAvgGA.toFixed(2)} por partido</span>
         </div>
-        <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 8px; border: 2px solid #ffc107;">
+        <div class="callout callout--warning" style="margin-top: 20px;">
             <div style="margin-bottom: 10px;"><strong>⚽ Goles esperados:</strong> ${expectedGoals} goles en total</div>
             <div style="margin-bottom: 10px;"><strong>📊 Recomendación Over/Under:</strong> ${expectedGoals > 2.5 ? 'Más de 2.5 goles ✅' : 'Menos de 2.5 goles ✅'}</div>
             <div><strong>🎯 Ambos anotan:</strong> ${bothScore ? 'Probable ✅' : 'Poco probable ❌'}</div>
@@ -650,15 +650,15 @@ function createBettingSuggestions(analysis) {
     let html = '';
     suggestions.forEach((sug, index) => {
         html += `
-            <div style="margin-bottom: 15px; padding: 15px; background: ${index === 0 ? 'linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%)' : '#f8f9fa'}; border-radius: 8px; border-left: 4px solid ${index === 0 ? '#00acc1' : '#6c757d'};">
+            <div class="suggestion ${index === 0 ? 'suggestion--primary' : 'suggestion--light'}">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <div>
                         <div style="font-size: 1.2em; font-weight: 700; margin-bottom: 5px;">
                             ${sug.emoji} ${sug.type}
                         </div>
-                        <div style="color: #666;">${sug.desc}</div>
+                        <div class="muted">${sug.desc}</div>
                     </div>
-                    <div style="font-size: 1.5em; font-weight: 700; color: #00acc1;">
+                    <div class="suggestion-confidence">
                         ${sug.confidence}%
                     </div>
                 </div>
@@ -667,7 +667,7 @@ function createBettingSuggestions(analysis) {
     });
 
     return html + `
-        <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 8px;">
+        <div class="callout callout--warning" style="margin-top: 20px;">
             <strong>⚠️ Recordatorio:</strong> Estas son sugerencias basadas en estadísticas. 
             Siempre apuesta con responsabilidad y nunca más de lo que puedas permitirte perder.
         </div>
