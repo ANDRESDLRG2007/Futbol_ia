@@ -1,0 +1,120 @@
+/* ---------------------------------------------
+	 Minimal & Atractivo - Estilos globales
+	 - Paleta sobria con acentos
+	 - Tipografía moderna (Inter)
+	 - Layout responsivo, componentes reutilizables
+----------------------------------------------*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root{
+	/* Paleta */
+	--bg: #0f1724;           /* fondo oscuro */
+	--surface: #0b1220;      /* superficies */
+	--muted: #9aa4b2;        /* texto secundario */
+	--text: #e6eef8;         /* texto principal */
+	--primary: #3ab0ff;      /* azul vibrante */
+	--accent: #ffd166;       /* acento suave */
+	--success: #7be495;
+	--danger: #ff7b7b;
+
+	--radius: 10px;
+	--shadow: 0 6px 18px rgba(3,10,20,0.6);
+	--glass: rgba(255,255,255,0.03);
+}
+
+/* Reset ligero */
+*{box-sizing: border-box;margin:0;padding:0}
+html,body,#root{height:100%}
+body{
+	font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	background: linear-gradient(180deg,var(--bg), #071021 80%);
+	color:var(--text);
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+	line-height:1.5;
+	font-size:16px;
+}
+
+/* Contenedor central y utilidades */
+.container{
+	width:100%;
+	max-width:1100px;
+	margin:0 auto;
+	padding:2.4rem 1.2rem;
+}
+
+.card{
+	background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+	border-radius:var(--radius);
+	box-shadow:var(--shadow);
+	padding:1.2rem;
+	color:var(--text);
+}
+
+/* Header simple */
+.site-header{
+	display:flex;align-items:center;justify-content:space-between;
+	gap:1rem;padding:1rem 0;
+}
+.brand{
+	display:flex;align-items:center;gap:.8rem;font-weight:700;color:var(--text);
+}
+.brand .logo{
+	width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--primary),#1ec7ff);
+	box-shadow: 0 6px 20px rgba(30,199,255,0.12);
+}
+
+/* Navegación minimal */
+.nav{display:flex;gap:1rem;align-items:center}
+.nav a{
+	color:var(--muted);text-decoration:none;padding:.4rem .6rem;border-radius:8px;font-weight:600;
+}
+.nav a:hover{color:var(--text);background:var(--glass)}
+
+/* Botones */
+.btn{display:inline-flex;gap:.6rem;align-items:center;justify-content:center;padding:.6rem .9rem;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+.btn-primary{background:linear-gradient(90deg,var(--primary),#1ec7ff);color:#04202f;box-shadow:0 8px 24px rgba(58,176,255,0.12)}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--text)}
+.btn:active{transform:translateY(1px)}
+
+/* Formularios */
+label{display:block;font-size:.9rem;margin-bottom:.35rem;color:var(--muted)}
+.input, textarea, select{
+	width:100%;padding:.75rem 1rem;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);color:var(--text);
+}
+textarea{min-height:120px;resize:vertical}
+
+/* Tarjetas de contenido */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem}
+.card h3{margin-bottom:.6rem;font-size:1.05rem}
+.muted{color:var(--muted);font-size:.95rem}
+
+/* Tipografía destacada */
+h1{font-size:clamp(1.4rem,2.4vw,2.4rem);line-height:1.05;margin-bottom:.4rem}
+h2{font-size:1.25rem;margin-bottom:.4rem}
+
+/* Tabla limpia */
+table{width:100%;border-collapse:collapse;background:transparent}
+th,td{padding:.75rem;text-align:left;border-bottom:1px dashed rgba(255,255,255,0.03);color:var(--muted)}
+
+/* Pequeñas animaciones y accesibilidad */
+.fade-in{animation:fade .5s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Responsive tweaks */
+@media (max-width:720px){
+	.site-header{flex-direction:column;align-items:flex-start}
+	.container{padding:1.6rem}
+}
+
+/* Utilities */
+.small{font-size:.85rem;color:var(--muted)}
+.center{text-align:center}
+.rounded{border-radius:999px}
+
+/* Contraste/alternativas para modo claro (si quieres añadir) */
+/* :root.light { --bg: #f8fafc; --surface:#ffffff; --text:#05141d; --muted:#5b6b78 } */
+
+/* Fin de estilos */
+
